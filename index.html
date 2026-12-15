@@ -19,7 +19,16 @@
 <div id="links"><a class="paper" href="AutoFlow.pdf">Paper ↗</a><a href="#robot">▷ Robot demos</a></div>
 </div></section>
 <main>
-<p class="lead">Language models predict the next token. <strong>AutoFlow predicts the next continuous vector</strong> using a conditional normalizing flow. The same backbone can write text, generate image latents and predict robot actions. Each vector takes one evaluation of the flow head.</p>
+<section class="overview" aria-labelledby="idea">
+<h2 id="idea">From next tokens to next vectors</h2>
+<p class="lead">A language model chooses its next token from a vocabulary. How can it predict how far a robot should move its gripper? AutoFlow adds a conditional normalizing flow to the language model, keeping its autoregressive backbone intact. The flow can <strong>sample the next continuous vector in one pass</strong> and compute its likelihood directly.</p>
+<h3 class="label">Key takeaways</h3>
+<ul class="findings">
+<li><h4>One step for several actions</h4>AutoFlow predicts a whole chunk of robot actions in one sampling step. It succeeded in 66.7% of trials, compared with 40.0% for five-step Flow Matching.</li>
+<li><h4>Learning to locate objects</h4>Image generation training transferred especially well to locating objects described in text. After fine-tuning, AutoFlow led Flow Head by 16.2 points on RefCOCO+.</li>
+<li><h4>Reasoning with images and text</h4>AutoFlow interleaves images and text to plan a route. It reached 38.8% navigation accuracy with one sampling step per image latent, versus 30.8% for Flow Head with 20 steps.</li>
+</ul>
+</section>
 <section id="robot">
 <div class="label">01 &nbsp; / &nbsp; Real-world robot control</div>
 <h2>One sampling step per action chunk</h2>
