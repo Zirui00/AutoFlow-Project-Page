@@ -7,7 +7,7 @@
 <meta property="og:image" content="https://zirui00.github.io/AutoFlow-Project-Page/assets/great_wave-auto.jpg">
 <link rel="stylesheet" href="style.css">
 <script defer src="site.js"></script>
-<header><a href="#" class="brand"><svg width="33" height="30" viewBox="0 0 33 30" fill="none" stroke="#2755ec" stroke-width="3" stroke-linecap="round"><path d="M2 21Q8 -9 16 14T31 7M2 28Q8 -2 16 21T31 14" transform="translate(0 -2)"/></svg>AutoFlow</a><nav><a href="#gallery">Gallery</a><a href="#results">Results</a><a href="#cite">Cite</a></nav></header>
+<header><a href="#" class="brand"><svg width="33" height="30" viewBox="0 0 33 30" fill="none" stroke="#2755ec" stroke-width="3" stroke-linecap="round"><path d="M2 21Q8 -9 16 14T31 7M2 28Q8 -2 16 21T31 14" transform="translate(0 -2)"/></svg>AutoFlow</a><nav><a href="#robot">Robot</a><a href="#gallery">Gallery</a><a href="#results">Results</a><a href="#cite">Cite</a></nav></header>
 <section class="hero">
 <svg id="flow" viewBox="0 0 1500 440" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div class="intro">
@@ -16,12 +16,33 @@
 <h2>Autoregressive Normalizing Flows<br> for Next Vector Prediction</h2>
 <div class="authors"><a href="mailto:zirui.zhang@rutgers.edu">Zirui Zhang</a><a href="mailto:litao.liu@rutgers.edu">Litao Liu</a><a href="mailto:zilin.yuan@rutgers.edu">Zilin Yuan</a><a href="mailto:jingjin.yu@rutgers.edu">Jingjin Yu</a><a href="mailto:lijun.yu@rutgers.edu">Lijun Yu<sup>†</sup></a><a href="mailto:chengzhi.mao@rutgers.edu">Chengzhi Mao<sup>†</sup></a></div>
 <small>† Corresponding authors</small>
-<div id="links"><a class="paper" href="AutoFlow.pdf">Paper ↗</a></div>
+<div id="links"><a class="paper" href="AutoFlow.pdf">Paper ↗</a><a href="#robot">▷ Robot demos</a></div>
 </div></section>
 <main>
 <p class="lead">Language models predict the next token. <strong>AutoFlow predicts the next continuous vector</strong> using a conditional normalizing flow. The same backbone can write text, generate image latents and predict robot actions. Each vector takes one evaluation of the flow head.</p>
+<section id="robot">
+<div class="label">01 &nbsp; / &nbsp; Real-world robot control</div>
+<h2>One sampling step per action chunk</h2>
+<p>AutoFlow completed <strong>60 of 90 trials</strong> on a Piper robot arm. Watch the gripper approach, grasp and release each object from two camera angles.</p>
+<div class="controls">
+<div id="heads" role="group" aria-label="Robot policy"></div>
+<div id="cameras" role="group" aria-label="Camera angle"></div>
+<button id="play">Pause all</button>
+</div>
+<div id="rollouts"></div>
+<small id="context" aria-live="polite"></small>
+<h3>Success over 30 trials per task</h3>
+<div class="metrics"><table>
+<thead><tr><th>Action head</th><th>Steps</th><th>Cup</th><th>Stack</th><th>Phone</th><th>Overall</th></tr></thead>
+<tbody>
+<tr><th>AutoFlow</th><td>1</td><td>26/30</td><td>23/30</td><td>11/30</td><td>66.7%</td></tr>
+<tr><th>Flow Matching</th><td>5</td><td>16/30</td><td>13/30</td><td>7/30</td><td>40.0%</td></tr>
+<tr><th>Diffusion Head</th><td>16</td><td>17/30</td><td>11/30</td><td>5/30</td><td>36.7%</td></tr>
+</tbody></table></div>
+<small>All three policies use Qwen3-VL-2B-Instruct. Steps count action-head sampling evaluations per predicted chunk.</small>
+</section>
 <section id="gallery">
-<div class="label">01 &nbsp; / &nbsp; Image generation</div>
+<div class="label">02 &nbsp; / &nbsp; Image generation</div>
 <h2>One step, side by side</h2>
 <p>Choose a prompt and change the sampling budget for both baselines. AutoFlow stays at one step.</p>
 <div class="controls"><div id="prompts" role="group" aria-label="Prompt"></div><div id="steps" role="group" aria-label="Baseline steps"></div></div>
@@ -29,12 +50,12 @@
 <small>Selected training-set prompts with a shared seed per prompt. All three models trained for 200k text-to-image steps. Step counts exclude post-sampling corrections.</small>
 </section>
 <section id="results">
-<div class="label">02 &nbsp; / &nbsp; Experiments</div>
+<div class="label">03 &nbsp; / &nbsp; Experiments</div>
 <h2>From generation to understanding</h2>
 <div id="tasks" role="group" aria-label="Experiment"></div>
 <div id="result" aria-live="polite"></div>
 </section>
-<section id="cite"><div class="label">03 &nbsp; / &nbsp; Reference</div>
+<section id="cite"><div class="label">04 &nbsp; / &nbsp; Reference</div>
 <button id="copy">Copy BibTeX</button><h2>Citation</h2>
 <pre>@misc{zhang2026autoflow,
   title = {{AutoFlow}: Autoregressive Normalizing Flows for Next Vector Prediction},

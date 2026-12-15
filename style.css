@@ -53,3 +53,23 @@ main section{padding:38px 0}.summary,figcaption{display:block}
 button{font-size:13px;padding:9px}
 figure img{border-radius:7px}pre{font-size:12px;padding:14px}
 }
+
+#rollouts{display:flex;gap:2%;margin:20px 0}
+#rollouts video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:left;border-radius:12px;background:#101d35}
+#rollouts.wrist video{object-position:right}
+#rollouts figcaption{display:block;color:inherit}
+#rollouts small{font-weight:400}
+.metrics{overflow-x:auto;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:12px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+tbody tr:first-child{background:#eff4ff;color:var(--blue);font-weight:700}
+@media(max-width:650px){
+#rollouts{display:grid;gap:18px}
+#rollouts figure{width:100%}
+#rollouts figcaption{display:flex;margin-top:6px;font-size:15px}
+#robot .controls{gap:5px}
+th,td{padding:9px 3px;font-size:12px}
+nav{gap:8px;font-size:12px}
+.brand{font-size:17px;gap:3px}
+}

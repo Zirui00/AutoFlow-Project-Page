@@ -51,3 +51,30 @@ el('copy').onclick=async()=>{
   catch {window.getSelection().selectAllChildren(pre);el('copy').textContent='Select & copy'}
   setTimeout(()=>el('copy').textContent='Copy BibTeX',2200);
 };
+
+const demos = [
+  ['cup', 'Cup placement', 'Cup on coaster', 'Missed grasp'],
+  ['stack', 'Cube stacking', 'Blue cube on top', 'Cube fell beside stack'],
+  ['phone', 'Phone placement', 'Phone upright on stand', 'Phone off stand']
+];
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+function playback(on) {
+  playing = on;
+  el('play').textContent = on ? 'Pause all' : 'Play all';
+  for (const v of document.querySelectorAll('#rollouts video')) {
+    if (on) v.play().catch(e => { if (e.name === 'NotAllowedError') playback(false); });
+    else v.pause();
+  }
+}
+el('play').onclick = () => playback(!playing);
+choices('heads', ['AutoFlow · 1 step', 'Diffusion Head · 16 steps'], i => {
+  const head = i ? 'diff' : 'auto';
+  el('rollouts').innerHTML = demos.map(([id, name, success, failure]) =>
+    `<figure><video loop playsinline muted preload="auto" aria-label="${name}, ${i ? failure : success}" src="assets/${id}-${head}.mp4"></video>
+    <figcaption>${name}<small>${i ? failure : success}</small></figcaption></figure>`
+  ).join('');
+  el('context').textContent = 'Selected ' + (i ? 'failed Diffusion Head' : 'successful AutoFlow') +
+    ' trials from the paper, shown at 2× speed. Each clip loops independently.';
+  playback(playing);
+});
+choices('cameras', ['Overhead', 'Wrist'], i => el('rollouts').classList.toggle('wrist', i === 1));
