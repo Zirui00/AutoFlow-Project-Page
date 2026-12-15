@@ -6,8 +6,9 @@
 <meta name="description" content="Autoregressive Normalizing Flows for Next Vector Prediction. Explore image generation, visual understanding and robot control with AutoFlow.">
 <meta property="og:image" content="https://zirui00.github.io/AutoFlow-Project-Page/assets/great_wave-auto.jpg">
 <link rel="stylesheet" href="style.css">
+<script defer src="examples.js"></script>
 <script defer src="site.js"></script>
-<header><a href="#" class="brand"><svg width="33" height="30" viewBox="0 0 33 30" fill="none" stroke="#2755ec" stroke-width="3" stroke-linecap="round"><path d="M2 21Q8 -9 16 14T31 7M2 28Q8 -2 16 21T31 14" transform="translate(0 -2)"/></svg>AutoFlow</a><nav><a href="#robot">Robot</a><a href="#gallery">Gallery</a><a href="#results">Results</a><a href="#cite">Cite</a></nav></header>
+<header><a href="#" class="brand"><svg width="33" height="30" viewBox="0 0 33 30" fill="none" stroke="#2755ec" stroke-width="3" stroke-linecap="round"><path d="M2 21Q8 -9 16 14T31 7M2 28Q8 -2 16 21T31 14" transform="translate(0 -2)"/></svg>AutoFlow</a><nav><a href="#robot">Robot</a><a href="#gallery">Gallery</a><a href="#results">Vision</a><a href="#reasoning">Reasoning</a><a href="#cite">Cite</a></nav></header>
 <section class="hero">
 <svg id="flow" viewBox="0 0 1500 440" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div class="intro">
@@ -55,16 +56,49 @@
 <h2>One step, side by side</h2>
 <p>Choose a prompt and change the sampling budget for both baselines. AutoFlow stays at one step.</p>
 <div class="controls"><div id="prompts" role="group" aria-label="Prompt"></div><div id="steps" role="group" aria-label="Baseline steps"></div></div>
+<p class="prompt" id="prompt"></p>
 <div id="examples" aria-live="polite"></div>
 <small>Selected training-set prompts with a shared seed per prompt. All three models trained for 200k text-to-image steps. Step counts exclude post-sampling corrections.</small>
 </section>
 <section id="results">
-<div class="label">03 &nbsp; / &nbsp; Experiments</div>
-<h2>From generation to understanding</h2>
-<div id="tasks" role="group" aria-label="Experiment"></div>
-<div id="result" aria-live="polite"></div>
+<div class="label">03 &nbsp; / &nbsp; Visual grounding</div>
+<h2>Which object matches the description?</h2>
+<p>After text-to-image pretraining and fine-tuning, AutoFlow averaged <strong>44.0</strong> across eight visual tasks, compared with 39.6 for Flow Head and 32.0 for Transfusion. The biggest gains came from locating objects in a scene.</p>
+<div class="sample-note">For the visual examples below, we selected correct predictions and high-scoring captions from models pretrained on both generation and captioning.</div>
+<div class="controls">
+<div id="scenes" role="group" aria-label="Grounding scene"></div>
+<label class="check"><input id="reference" type="checkbox" checked> Show reference box</label>
+</div>
+<div class="ground-head"><h3 id="expression"></h3><small id="split"></small></div>
+<div class="triptych" id="predictions" aria-live="polite"></div>
+<small class="legend"><i></i>Prediction <span class="truth"><i></i>Reference</span> <span>IoU measures box overlap. A score of 0.50 or higher counts as a match.</span></small>
 </section>
-<section id="cite"><div class="label">04 &nbsp; / &nbsp; Reference</div>
+<section id="understanding">
+<div class="label">04 &nbsp; / &nbsp; Visual understanding</div>
+<h2>Reading the details</h2>
+<div class="controls"><div id="tasks" role="group" aria-label="Visual task"></div>
+<label class="check"><input type="checkbox" id="compare"> Compare with baselines</label></div>
+<div class="triptych" id="answers" aria-live="polite"></div>
+<small id="answerNote"></small>
+</section>
+<section id="reasoning">
+<div class="label">05 &nbsp; / &nbsp; Interleaved reasoning</div>
+<h2>Drawing a path, assembling a scene</h2>
+<p>AutoFlow generates an image as part of its reasoning, then reads it back alongside the text to produce a final answer. In the paper’s evaluation, it reached <strong>38.8%</strong> accuracy on navigation and <strong>46.8%</strong> on Jigsaw.</p>
+<small>Selected correct answers from separate visualization runs. AutoFlow generated the second image in each pair. We added short notes to explain the answers.</small>
+<div class="trace" id="navigation">
+<div class="controls"><h3>Navigate the frozen lake</h3><div role="group" aria-label="Maze size"></div></div>
+<div class="sequence" aria-live="polite"></div>
+</div>
+<div class="trace" id="puzzles">
+<div class="controls"><h3>Reassemble the puzzle</h3><div role="group" aria-label="Jigsaw scene"></div></div>
+<div class="sequence" aria-live="polite"></div>
+</div>
+<details class="protocol"><summary>How we selected the examples</summary>
+<p>For grounding, we checked the original evaluation and the boxes produced by greedy decoding. The overlap scores refer to the boxes shown here. For question answering and counting, AutoFlow matched the reference answers. For captions, we selected examples with a per-image CIDEr of at least 1.2 and checked the descriptions against the photos.</p>
+<p>We checked each route against the holes and goal, and each puzzle answer against the reference order. The navigation examples use an 8,000-step fine-tuning run. The paper reports a 4,000-step run. The examples illustrate individual successes. See the <a href="AutoFlow.pdf">paper</a> for benchmark comparisons.</p></details>
+</section>
+<section id="cite"><div class="label">06 &nbsp; / &nbsp; Reference</div>
 <button id="copy">Copy BibTeX</button><h2>Citation</h2>
 <pre>@misc{zhang2026autoflow,
   title = {{AutoFlow}: Autoregressive Normalizing Flows for Next Vector Prediction},
