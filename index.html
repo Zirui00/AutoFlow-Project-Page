@@ -25,8 +25,8 @@
 <p class="lead">A language model chooses its next token from a vocabulary. How can it predict how far a robot should move its gripper? AutoFlow adds a conditional normalizing flow to the language model, keeping its autoregressive backbone intact. The flow can <strong>sample the next continuous vector in one pass</strong> and compute its likelihood directly.</p>
 <h3 class="label">Key takeaways</h3>
 <ul class="findings">
-<li><h4>One step for several actions</h4>AutoFlow predicts a whole chunk of robot actions in one sampling step. It succeeded in 66.7% of trials, compared with 40.0% for five-step Flow Matching.</li>
-<li><h4>Learning to locate objects</h4>Image generation training transferred especially well to locating objects described in text. After fine-tuning, AutoFlow led Flow Head by 16.2 points on RefCOCO+.</li>
+<li><h4>One step for several actions</h4>AutoFlow predicts a whole chunk of robot actions in one sampling step. It succeeded in 66.7% of trials, compared with 40.0% for the Flow Head using five steps.</li>
+<li><h4>Largest gains in grounding</h4>Of the eight visual tasks, locating objects showed the largest gains over the Flow Head. AutoFlow improved accuracy by 14.1 percentage points on RefCOCO and 16.2 on RefCOCO+.</li>
 <li><h4>Reasoning with images and text</h4>AutoFlow interleaves images and text to plan a route. It reached 38.8% navigation accuracy with one sampling step per image latent, versus 30.8% for Flow Head with 20 steps.</li>
 </ul>
 </section>
@@ -46,7 +46,7 @@
 <thead><tr><th>Action head</th><th>Steps</th><th>Cup</th><th>Stack</th><th>Phone</th><th>Overall</th></tr></thead>
 <tbody>
 <tr><th>AutoFlow</th><td>1</td><td>26/30</td><td>23/30</td><td>11/30</td><td>66.7%</td></tr>
-<tr><th>Flow Matching</th><td>5</td><td>16/30</td><td>13/30</td><td>7/30</td><td>40.0%</td></tr>
+<tr><th>Flow Head</th><td>5</td><td>16/30</td><td>13/30</td><td>7/30</td><td>40.0%</td></tr>
 <tr><th>Diffusion Head</th><td>16</td><td>17/30</td><td>11/30</td><td>5/30</td><td>36.7%</td></tr>
 </tbody></table></div>
 <small>All three policies use Qwen3-VL-2B-Instruct. Steps count action-head sampling evaluations per predicted chunk.</small>
@@ -63,8 +63,18 @@
 <section id="results">
 <div class="label">03 &nbsp; / &nbsp; Visual grounding</div>
 <h2>Which object matches the description?</h2>
-<p>After text-to-image pretraining and fine-tuning, AutoFlow averaged <strong>44.0</strong> across eight visual tasks, compared with 39.6 for Flow Head and 32.0 for Transfusion. The biggest gains came from locating objects in a scene.</p>
-<div class="sample-note">For the visual examples below, we selected correct predictions and high-scoring captions from models pretrained on both generation and captioning.</div>
+<p>AutoFlow’s largest gains over the Flow Head came on the two grounding benchmarks. Accuracy rose from 46.9% to <strong>61.0%</strong> on RefCOCO and from 27.6% to <strong>43.8%</strong> on RefCOCO+.</p>
+<div class="metrics"><table aria-label="Visual grounding validation accuracy at IoU 0.5">
+<thead><tr><th>Method</th><th>RefCOCO</th><th>RefCOCO+</th></tr></thead>
+<tbody>
+<tr><th>AutoFlow</th><td>61.0%</td><td>43.8%</td></tr>
+<tr><th>Flow Head</th><td>46.9%</td><td>27.6%</td></tr>
+<tr><th>Transfusion</th><td>32.4%</td><td>17.8%</td></tr>
+</tbody>
+<tfoot><tr><th>Gain over Flow Head</th><td>+14.1 pp</td><td>+16.2 pp</td></tr></tfoot>
+</table></div>
+<small>Validation accuracy at IoU ≥ 0.50 after text-to-image pretraining and fine-tuning. Gains are in percentage points (pp).</small>
+<div class="sample-note">The examples below use a separate run pretrained on both generation and captioning. We selected cases where AutoFlow located the target correctly.</div>
 <div class="controls">
 <div id="scenes" role="group" aria-label="Grounding scene"></div>
 <label class="check"><input id="reference" type="checkbox" checked> Show reference box</label>
@@ -74,8 +84,10 @@
 <small class="legend"><i></i>Prediction <span class="truth"><i></i>Reference</span> <span>IoU measures box overlap. A score of 0.50 or higher counts as a match.</span></small>
 </section>
 <section id="understanding">
-<div class="label">04 &nbsp; / &nbsp; Visual understanding</div>
-<h2>Reading the details</h2>
+<div class="label">04 &nbsp; / &nbsp; Visual transfer</div>
+<h2>From image generation to eight visual tasks</h2>
+<p>After text-to-image pretraining and downstream fine-tuning, AutoFlow earned an <strong>average score of 44.0 across all eight benchmarks</strong>, compared with 39.6 for the Flow Head and 32.0 for Transfusion. This unweighted average covers grounding, counting, question answering and captioning.</p>
+<small>Table 1 reports accuracy for six tasks and CIDEr for two captioning tasks. The examples below show selected correct answers and high-scoring captions from the separate co-training run.</small>
 <div class="controls"><div id="tasks" role="group" aria-label="Visual task"></div>
 <label class="check"><input type="checkbox" id="compare"> Compare with baselines</label></div>
 <div class="triptych" id="answers" aria-live="polite"></div>

@@ -64,6 +64,7 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 th,td{padding:12px;text-align:right;border-bottom:1px solid var(--line)}
 th:first-child{text-align:left}
 tbody tr:first-child{background:#eff4ff;color:var(--blue);font-weight:700}
+#results tfoot{font-weight:650;color:#09604f;background:#edf9f5}
 @media(max-width:650px){
 #rollouts{display:grid;gap:18px}
 #rollouts figure{width:100%}
