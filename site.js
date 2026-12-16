@@ -1,17 +1,13 @@
 // Replace null with the public URL at release.
-const resources = {Code: null, '🤗 Model': null};
+const resources = {Code: null, 'Model': null};
 const el = id => document.getElementById(id);
 for (const [name,url] of Object.entries(resources)) {
   const item = document.createElement(url ? 'a' : 'span');
   if (url) item.href = url;
-  item.textContent = name + (url ? ' ↗' : ' · Coming soon');
+  if (name === 'Model') item.title = 'Hugging Face model';
+  if (name === 'Code') item.title = 'GitHub repository';
+  item.textContent = name + (url ? ' ↗' : ' · Soon');
   el('links').append(item);
-}
-
-for (let i=0; i<42; i++) {
-  const path = document.createElementNS('http://www.w3.org/2000/svg','path');
-  path.setAttribute('d',`M-10 ${100+i*6} C170 ${-120+i*14} 170 ${540-i*9} 475 230 M1510 ${340-i*6} C1330 ${560-i*14} 1330 ${-100+i*9} 1025 210`);
-  el('flow').append(path);
 }
 
 function choices(id, names, select) {
@@ -66,8 +62,19 @@ choices('scenes', ['Elephants', 'Sheep', 'Chair', 'Vases'], i => {
 });
 el('reference').onchange = () => el('results').classList.toggle('hide-target', !el('reference').checked);
 
-choices('tasks', ['Question answering', 'Counting', 'Captioning'], i => {
-  const group = [showcase.questions, showcase.counting, showcase.captions][i];
+choices('tasks', ['Captioning', 'Question answering', 'Counting'], i => {
+  const group = [showcase.captions, showcase.questions, showcase.counting][i];
+  el('taskLabel').textContent = ['Image captioning','Visual question answering','Counting'][i];
+  el('taskTitle').textContent = [
+    'Which details make it into the caption?',
+    'Can the model read the scene?',
+    'How many objects are there?'
+  ][i];
+  el('taskInsight').textContent = [
+    'After fine-tuning, AutoFlow scored 34.2 CIDEr on Flickr30k and 36.9 on NoCaps, gaining 0.5 and 0.8 points over the Flow Head. Compare the captions below to see how each model describes the same photo.',
+    'AutoFlow matched the Flow Head at 56.0% on VQAv2 and improved from 46.4% to 47.0% on GQA. Try comparing the answers to the same question.',
+    'AutoFlow reached 53.4% accuracy on TallyQA and 19.7% on CountBench, gaining 1.8 and 1.2 percentage points over the Flow Head.'
+  ][i];
   el('answers').innerHTML = group.map(item => `
     <article>
       <a href="${asset(item.id)}" aria-label="Open full image of ${item.alt}"><img src="${asset(item.id)}" alt="${item.alt}" loading="lazy"></a>
@@ -77,7 +84,7 @@ choices('tasks', ['Question answering', 'Counting', 'Captioning'], i => {
         <div><dt>${model}</dt><dd>${item.answers[j]}</dd></div>`).join('')}
       </dl>
     </article>`).join('');
-  el('answerNote').textContent = i === 2
+  el('answerNote').textContent = i === 0
     ? 'These are the model captions as generated. More than one caption can accurately describe a scene.'
     : 'Each selected AutoFlow answer matches the dataset reference. Open a photo to inspect it at full size.';
 });
@@ -141,3 +148,59 @@ choices('heads', ['AutoFlow · 1 step', 'Diffusion Head · 16 steps'], i => {
   playback(playing);
 });
 choices('cameras', ['Overhead', 'Wrist'], i => el('rollouts').classList.toggle('wrist', i === 1));
+
+// Scores follow the method order shown in each chart.
+function chart(id, heading, methods, series) {
+  const root = el(id);
+  const head = document.createElement('div');
+  head.className = 'chart-head';
+  const title = document.createElement('h3');
+  title.textContent = heading;
+  const select = document.createElement('select');
+  select.setAttribute('aria-label', heading);
+  for (const key of Object.keys(series)) select.add(new Option(key, key));
+  head.append(title, select);
+  const plot = document.createElement('div');
+  plot.className = 'plot';
+  plot.setAttribute('aria-live','polite');
+  root.append(head, plot);
+  const drawBars = () => {
+    const [unit, values, scale, counts] = series[select.value];
+    plot.innerHTML = methods.map((name,i) => {
+      const value = values[i];
+      const detail = counts ? ' · '+counts[i] : '';
+      return `<div class="bar-row">
+        <div>${name}</div>
+        <div class="track"><div style="width:${100*value/scale}%"></div></div>
+        <div class="score">${value.toFixed(1)}${unit}<small>${detail}</small></div>
+      </div>`;
+    }).join('');
+  };
+  select.onchange = drawBars;
+  drawBars();
+}
+
+const trials = {
+  'All three tasks': [60,36,33],
+  'Cup placement': [26,16,17],
+  'Cube stacking': [23,13,11],
+  'Phone placement': [11,7,5]
+};
+const success = {};
+for (const [label, counts] of Object.entries(trials)) {
+  const total = label === 'All three tasks' ? 90 : 30;
+  success[label] = ['%', counts.map(n => 100*n/total), 100, counts.map(n => n+'/'+total)];
+}
+chart('robotChart','Robot success rate', ['AutoFlow · 1 step','Flow Head · 5 steps','Diffusion Head · 16 steps'],success);
+
+chart('transferChart','Visual transfer',models,{
+  'Overall · 8 tasks':['',[44.0,39.6,32.0],50],
+  'RefCOCO':['%',[61.0,46.9,32.4],100],
+  'RefCOCO+':['%',[43.8,27.6,17.8],100],
+  'Flickr30k · CIDEr':['',[34.2,33.7,23.9],50],
+  'NoCaps · CIDEr':['',[36.9,36.1,25.5],50],
+  'VQAv2':['%',[56.0,56.0,53.2],100],
+  'GQA':['%',[47.0,46.4,44.7],100],
+  'TallyQA':['%',[53.4,51.6,48.3],100],
+  'CountBench':['%',[19.7,18.5,9.8],100]
+});

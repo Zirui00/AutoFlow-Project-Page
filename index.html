@@ -4,35 +4,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AutoFlow · Rutgers University</title>
 <meta name="description" content="Autoregressive Normalizing Flows for Next Vector Prediction. Explore image generation, visual understanding and robot control with AutoFlow.">
-<meta property="og:image" content="https://zirui00.github.io/AutoFlow-Project-Page/assets/great_wave-auto.jpg">
+<meta property="og:image" content="https://zirui00.github.io/AutoFlow-Project-Page/assets/flow.webp">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/dm-sans-latin-wght-normal.woff2">
 <link rel="stylesheet" href="style.css">
 <script defer src="examples.js"></script>
 <script defer src="site.js"></script>
-<header><a href="#" class="brand"><svg width="33" height="30" viewBox="0 0 33 30" fill="none" stroke="#2755ec" stroke-width="3" stroke-linecap="round"><path d="M2 21Q8 -9 16 14T31 7M2 28Q8 -2 16 21T31 14" transform="translate(0 -2)"/></svg>AutoFlow</a><nav><a href="#robot">Robot</a><a href="#gallery">Gallery</a><a href="#results">Vision</a><a href="#reasoning">Reasoning</a><a href="#cite">Cite</a></nav></header>
+<body id="top">
+<header>
+  <a href="#top" class="brand"><img src="assets/mark.svg" width="36" height="36" alt="">AutoFlow</a>
+  <nav aria-label="Sections">
+    <a href="#robot">Robotics</a><a href="#gallery">Generation</a><a href="#results">Visual transfer</a><a href="#reasoning">Reasoning</a>
+  </nav>
+  <a class="cite" href="#cite">Cite <span aria-hidden="true">↘</span></a>
+</header>
 <section class="hero">
-<svg id="flow" viewBox="0 0 1500 440" preserveAspectRatio="none" aria-hidden="true"></svg>
-<div class="intro">
-<div class="label">Rutgers University</div>
-<h1>Auto<span>Flow</span></h1>
-<h2>Autoregressive Normalizing Flows<br> for Next Vector Prediction</h2>
-<div class="authors"><a href="mailto:zirui.zhang@rutgers.edu">Zirui Zhang</a><a href="mailto:litao.liu@rutgers.edu">Litao Liu</a><a href="mailto:zilin.yuan@rutgers.edu">Zilin Yuan</a><a href="mailto:jingjin.yu@rutgers.edu">Jingjin Yu</a><a href="mailto:lijun.yu@rutgers.edu">Lijun Yu<sup>†</sup></a><a href="mailto:chengzhi.mao@rutgers.edu">Chengzhi Mao<sup>†</sup></a></div>
-<small>† Equal advising</small>
-<div id="links"><a class="paper" href="AutoFlow.pdf">Paper ↗</a><a href="#robot">▷ Robot demos</a></div>
-</div></section>
+  <div class="intro">
+    <div class="label university">Rutgers University</div>
+    <h1>Auto<em>Flow</em></h1>
+    <h2>Autoregressive Normalizing Flows<br>for Next Vector Prediction</h2>
+    <div class="authors"><a href="mailto:zirui.zhang@rutgers.edu">Zirui Zhang</a><a href="mailto:litao.liu@rutgers.edu">Litao Liu</a><a href="mailto:zilin.yuan@rutgers.edu">Zilin Yuan</a><a href="mailto:jingjin.yu@rutgers.edu">Jingjin Yu</a><a href="mailto:lijun.yu@rutgers.edu">Lijun Yu<sup>†</sup></a><a href="mailto:chengzhi.mao@rutgers.edu">Chengzhi Mao<sup>†</sup></a></div>
+    <small>† Equal advising</small>
+    <div id="links">
+      <a class="paper" href="AutoFlow.pdf"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 2H14L20 8V22H5Z M14 2V8H20 M8 12H17M8 16H15"/></svg>Paper</a>
+      <a href="#robot" class="watch"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13L14 8z"/></svg>Robot demos</a>
+    </div>
+  </div>
+  <img id="flow" src="assets/flow.webp" alt="" width="1550" height="1425" fetchpriority="high">
+</section>
 <main>
 <section class="overview" aria-labelledby="idea">
-<h2 id="idea">From next tokens to next vectors</h2>
-<p class="lead">A language model chooses its next token from a vocabulary. How can it predict how far a robot should move its gripper? AutoFlow adds a conditional normalizing flow to the language model, keeping its autoregressive backbone intact. The flow can <strong>sample the next continuous vector in one pass</strong> and compute its likelihood directly.</p>
-<h3 class="label">Key takeaways</h3>
-<ul class="findings">
-<li><h4>One step for several actions</h4>AutoFlow predicts a whole chunk of robot actions in one sampling step. It succeeded in 66.7% of trials, compared with 40.0% for the Flow Head using five steps.</li>
-<li><h4>Largest gains in grounding</h4>Of the eight visual tasks, locating objects showed the largest gains over the Flow Head. AutoFlow improved accuracy by 14.1 percentage points on RefCOCO and 16.2 on RefCOCO+.</li>
-<li><h4>Reasoning with images and text</h4>AutoFlow interleaves images and text to plan a route. It reached 38.8% navigation accuracy with one sampling step per image latent, versus 30.8% for Flow Head with 20 steps.</li>
-</ul>
+  <div>
+    <div class="label">The idea</div>
+    <h2 id="idea">From next tokens<br> to next <em>vectors</em></h2>
+  </div>
+  <p>A language model chooses its next token from a vocabulary. How can it predict how far a robot should move its gripper? AutoFlow adds a conditional normalizing flow to the language model while keeping its autoregressive backbone intact. The flow can <strong>sample the next continuous vector in one pass</strong> and compute its likelihood directly.</p>
+  <div class="findings" aria-label="Key takeaways">
+    <a href="#robot"><strong>66.7<em>%</em></strong>Robot success with one sampling step per action chunk, up from 40.0% with the five-step Flow Head.</a>
+    <a href="#results"><strong>44.0</strong>Average score across eight visual benchmarks after pretraining on image generation alone and fine-tuning.</a>
+    <a href="#reasoning"><strong>38.8<em>%</em></strong>Navigation accuracy with one step per image latent, compared with 30.8% for the 20-step Flow Head.</a>
+  </div>
 </section>
 <section id="robot">
 <div class="label">01 &nbsp; / &nbsp; Real-world robot control</div>
-<h2>One sampling step per action chunk</h2>
+<h2>One sampling step per <em>action chunk</em></h2>
 <p>AutoFlow completed <strong>60 of 90 trials</strong> on a Piper robot arm. Watch the gripper approach, grasp and release each object from two camera angles.</p>
 <div class="controls">
 <div id="heads" role="group" aria-label="Robot policy"></div>
@@ -41,19 +56,12 @@
 </div>
 <div id="rollouts"></div>
 <small id="context" aria-live="polite"></small>
-<h3>Success over 30 trials per task</h3>
-<div class="metrics"><table>
-<thead><tr><th>Action head</th><th>Steps</th><th>Cup</th><th>Stack</th><th>Phone</th><th>Overall</th></tr></thead>
-<tbody>
-<tr><th>AutoFlow</th><td>1</td><td>26/30</td><td>23/30</td><td>11/30</td><td>66.7%</td></tr>
-<tr><th>Flow Head</th><td>5</td><td>16/30</td><td>13/30</td><td>7/30</td><td>40.0%</td></tr>
-<tr><th>Diffusion Head</th><td>16</td><td>17/30</td><td>11/30</td><td>5/30</td><td>36.7%</td></tr>
-</tbody></table></div>
-<small>All three policies use Qwen3-VL-2B-Instruct. Steps count action-head sampling evaluations per predicted chunk.</small>
+<div class="chart" id="robotChart"></div>
+<small>Each policy uses Qwen3-VL-2B-Instruct and runs 30 trials per task. Steps count sampling evaluations per action chunk.</small>
 </section>
 <section id="gallery">
 <div class="label">02 &nbsp; / &nbsp; Image generation</div>
-<h2>One step, side by side</h2>
+<h2>One step, <em>side by side</em></h2>
 <p>Choose a prompt and change the sampling budget for both baselines. AutoFlow stays at one step.</p>
 <div class="controls"><div id="prompts" role="group" aria-label="Prompt"></div><div id="steps" role="group" aria-label="Baseline steps"></div></div>
 <p class="prompt" id="prompt"></p>
@@ -61,41 +69,44 @@
 <small>Selected training-set prompts with a shared seed per prompt. All three models trained for 200k text-to-image steps. Step counts exclude post-sampling corrections.</small>
 </section>
 <section id="results">
-<div class="label">03 &nbsp; / &nbsp; Visual grounding</div>
-<h2>Which object matches the description?</h2>
-<p>AutoFlow’s largest gains over the Flow Head came on the two grounding benchmarks. Accuracy rose from 46.9% to <strong>61.0%</strong> on RefCOCO and from 27.6% to <strong>43.8%</strong> on RefCOCO+.</p>
-<div class="metrics"><table aria-label="Visual grounding validation accuracy at IoU 0.5">
-<thead><tr><th>Method</th><th>RefCOCO</th><th>RefCOCO+</th></tr></thead>
-<tbody>
-<tr><th>AutoFlow</th><td>61.0%</td><td>43.8%</td></tr>
-<tr><th>Flow Head</th><td>46.9%</td><td>27.6%</td></tr>
-<tr><th>Transfusion</th><td>32.4%</td><td>17.8%</td></tr>
-</tbody>
-<tfoot><tr><th>Gain over Flow Head</th><td>+14.1 pp</td><td>+16.2 pp</td></tr></tfoot>
-</table></div>
-<small>Validation accuracy at IoU ≥ 0.50 after text-to-image pretraining and fine-tuning. Gains are in percentage points (pp).</small>
-<div class="sample-note">The examples below use a separate run pretrained on both generation and captioning. We selected cases where AutoFlow located the target correctly.</div>
-<div class="controls">
-<div id="scenes" role="group" aria-label="Grounding scene"></div>
-<label class="check"><input id="reference" type="checkbox" checked> Show reference box</label>
-</div>
-<div class="ground-head"><h3 id="expression"></h3><small id="split"></small></div>
-<div class="triptych" id="predictions" aria-live="polite"></div>
-<small class="legend"><i></i>Prediction <span class="truth"><i></i>Reference</span> <span>IoU measures box overlap. A score of 0.50 or higher counts as a match.</span></small>
-</section>
-<section id="understanding">
-<div class="label">04 &nbsp; / &nbsp; Visual transfer</div>
-<h2>From image generation to eight visual tasks</h2>
-<p>After text-to-image pretraining and downstream fine-tuning, AutoFlow earned an <strong>average score of 44.0 across all eight benchmarks</strong>, compared with 39.6 for the Flow Head and 32.0 for Transfusion. This unweighted average covers grounding, counting, question answering and captioning.</p>
-<small>Table 1 reports accuracy for six tasks and CIDEr for two captioning tasks. The examples below show selected correct answers and high-scoring captions from the separate co-training run.</small>
-<div class="controls"><div id="tasks" role="group" aria-label="Visual task"></div>
-<label class="check"><input type="checkbox" id="compare"> Compare with baselines</label></div>
-<div class="triptych" id="answers" aria-live="polite"></div>
-<small id="answerNote"></small>
+  <div class="label">03 &nbsp; / &nbsp; Visual transfer</div>
+  <h2>From generation to <em>understanding</em></h2>
+  <p>After pretraining on text-to-image generation alone, we fine-tuned each model on visual tasks. AutoFlow averaged <strong>44.0 across eight benchmarks</strong>, ahead of the Flow Head by 4.4 points and Transfusion by 12.0.</p>
+  <div class="chart" id="transferChart"></div>
+  <small>The overall score is the unweighted mean of six accuracy scores and two captioning scores in CIDEr. Select a benchmark to compare the individual results.</small>
+
+  <div class="subtopic" id="grounding">
+    <div class="label">Visual grounding</div>
+    <h3>Which object matches the description?</h3>
+    <p>The largest gains over the Flow Head came on RefCOCO and RefCOCO+. Both tasks ask the model to draw a box around the object described by a short phrase.</p>
+    <div class="gains">
+      <div><strong>+14.1 <span>pp</span></strong><div>RefCOCO<small>46.9% → 61.0%</small></div></div>
+      <div><strong>+16.2 <span>pp</span></strong><div>RefCOCO+<small>27.6% → 43.8%</small></div></div>
+    </div>
+    <small>Gains in validation accuracy at IoU ≥ 0.50, measured in percentage points (pp).</small>
+    <p class="sample-note">The following examples come from a separate run pretrained on both generation and captioning. We selected correct predictions and high-scoring captions.</p>
+    <div class="controls">
+      <div id="scenes" role="group" aria-label="Grounding scene"></div>
+      <label class="check"><input id="reference" type="checkbox" checked> Show reference box</label>
+    </div>
+    <div class="ground-head"><h4 id="expression"></h4><small id="split"></small></div>
+    <div class="triptych" id="predictions" aria-live="polite"></div>
+    <small class="legend"><i></i>Prediction <span class="truth"><i></i>Reference</span> <span>IoU measures the overlap between the two boxes.</span></small>
+  </div>
+  <div class="subtopic" id="understanding">
+    <div class="label" id="taskLabel">Image captioning</div>
+    <h3 id="taskTitle">Which details make it into the caption?</h3>
+    <p id="taskInsight"></p>
+    <div class="controls"><div id="tasks" role="group" aria-label="Visual task"></div>
+      <label class="check"><input type="checkbox" id="compare"> Compare with baselines</label>
+    </div>
+    <div class="triptych" id="answers" aria-live="polite"></div>
+    <small id="answerNote"></small>
+  </div>
 </section>
 <section id="reasoning">
-<div class="label">05 &nbsp; / &nbsp; Interleaved reasoning</div>
-<h2>Drawing a path, assembling a scene</h2>
+<div class="label">04 &nbsp; / &nbsp; Interleaved reasoning</div>
+<h2>Drawing a path, <em>assembling a scene</em></h2>
 <p>AutoFlow generates an image as part of its reasoning, then reads it back alongside the text to produce a final answer. In the paper’s evaluation, it reached <strong>38.8%</strong> accuracy on navigation and <strong>46.8%</strong> on Jigsaw.</p>
 <small>Selected correct answers from separate visualization runs. AutoFlow generated the second image in each pair. We added short notes to explain the answers.</small>
 <div class="trace" id="navigation">
@@ -110,7 +121,7 @@
 <p>For grounding, we checked the original evaluation and the boxes produced by greedy decoding. The overlap scores refer to the boxes shown here. For question answering and counting, AutoFlow matched the reference answers. For captions, we selected examples with a per-image CIDEr of at least 1.2 and checked the descriptions against the photos.</p>
 <p>We checked each route against the holes and goal, and each puzzle answer against the reference order. The navigation examples use an 8,000-step fine-tuning run. The paper reports a 4,000-step run. The examples illustrate individual successes. See the <a href="AutoFlow.pdf">paper</a> for benchmark comparisons.</p></details>
 </section>
-<section id="cite"><div class="label">06 &nbsp; / &nbsp; Reference</div>
+<section id="cite"><div class="label">05 &nbsp; / &nbsp; Reference</div>
 <button id="copy">Copy BibTeX</button><h2>Citation</h2>
 <pre>@misc{zhang2026autoflow,
   title = {{AutoFlow}: Autoregressive Normalizing Flows for Next Vector Prediction},
@@ -119,4 +130,4 @@
   url = {https://zirui00.github.io/AutoFlow-Project-Page/}
 }</pre></section>
 <footer>AutoFlow · Rutgers University <a href="https://github.com/Zirui00/AutoFlow-Project-Page">Website source ↗</a></footer>
-</main></html>
+</main></body></html>
